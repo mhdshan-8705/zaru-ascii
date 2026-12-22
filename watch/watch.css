@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+#ascii {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  cursor: default;
+}
+
+#ascii:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+#source {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -10px;
+  opacity: 0;
+  pointer-events: none;
+}
