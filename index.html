@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChromASCII</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="ChromASCII home">
+          <span class="brand-mark">&gt;_</span>
+          <span>ChromASCII</span>
+        </a>
+
+        <label class="upload-button" for="video-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14" />
+          </svg>
+          Upload video
+        </label>
+        <input id="video-input" type="file" accept="video/*" hidden />
+      </header>
+
+      <section class="workspace">
+        <aside class="panel">
+          <div>
+            <p class="eyebrow">VIDEO SOURCE</p>
+            <button class="source-card" id="source-button" type="button">
+              <span class="source-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span class="source-copy">
+                <strong id="source-name">Zaru_3.mp4</strong>
+                <small id="source-status">Project video</small>
+              </span>
+              <span class="source-dot"></span>
+            </button>
+          </div>
+
+          <div class="controls">
+            <p class="eyebrow">CONTROLS</p>
+
+            <label class="control-row" for="resolution">
+              <span>Resolution</span>
+              <output id="resolution-output">161</output>
+            </label>
+            <input id="resolution" type="range" min="40" max="180" value="161" />
+
+            <label class="control-row" for="contrast">
+              <span>Contrast</span>
+              <output id="contrast-output">100%</output>
+            </label>
+            <input id="contrast" type="range" min="50" max="180" value="100" />
+
+            <span class="control-label">Character set</span>
+            <div class="segmented" role="group" aria-label="Character set">
+              <button class="segment active" type="button" data-chars=" .:-=+*#%@">Classic</button>
+              <button class="segment" type="button" data-chars="  ·:+=#@">Dense</button>
+              <button class="segment" type="button" data-chars=" .░▒▓█">Blocks</button>
+            </div>
+
+            <span class="control-label">Color mode</span>
+            <div class="segmented" role="group" aria-label="Color mode">
+              <button class="segment active" type="button" data-mode="color">Color</button>
+              <button class="segment" type="button" data-mode="mono">Mono</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="stage">
+          <div class="stage-head">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <h1 id="video-title">Zaru 3</h1>
+            </div>
+            <button class="icon-button" id="fullscreen-button" type="button" aria-label="Enter fullscreen">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="canvas-shell" id="canvas-shell">
+            <canvas id="ascii-canvas"></canvas>
+            <button class="play-button" id="play-button" type="button" aria-label="Play video">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="transport">
+            <button class="transport-button" id="transport-play" type="button" aria-label="Play">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </button>
+            <span class="time" id="current-time">0:00</span>
+            <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Video timeline" />
+            <span class="time" id="duration">0:00</span>
+            <button class="transport-button" id="mute-button" type="button" aria-label="Mute">
+              <svg class="volume-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5L6 9H3v6h3l5 4V5zm4 4a5 5 0 010 6m2-9a9 9 0 010 12" />
+              </svg>
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <video id="source-video" src="Zaru_3.mp4" muted loop playsinline crossorigin="anonymous"></video>
+    <script src="script.js"></script>
+  </body>
+</html>
