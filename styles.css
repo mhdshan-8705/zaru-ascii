@@ -89,23 +89,6 @@ label {
   cursor: pointer;
 }
 
-.download-button {
-  height: 40px;
-  padding: 0 16px;
-  border: 1px solid #3b4440;
-  border-radius: 8px;
-  background: #171d1a;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.download-button:disabled {
-  opacity: 0.65;
-  cursor: progress;
-}
-
 .upload-button svg {
   width: 17px;
   fill: none;
@@ -414,8 +397,7 @@ input[type="range"] {
     margin-right: auto;
   }
 
-  .upload-button,
-  .download-button {
+  .upload-button {
     padding: 0 10px;
     font-size: 12px;
   }

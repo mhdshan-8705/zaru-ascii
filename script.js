@@ -17,10 +17,9 @@ const playButtons = [
 const sourceName = document.querySelector("#source-name");
 const sourceStatus = document.querySelector("#source-status");
 const videoTitle = document.querySelector("#video-title");
-const downloadButton = document.querySelector("#download-button");
 
-let chars = " .:-=+*#%@";
-let colorMode = "color";
+let chars = "  ·:+=#@";
+let colorMode = "mono";
 let isPlaying = false;
 let animationFrame = 0;
 let objectUrl = null;
@@ -140,115 +139,6 @@ function renderAscii() {
         ctx.fillStyle = `rgb(${mono} ${mono} ${mono})`;
       }
 
-      async function downloadRenderedVideo() {
-        if (!("MediaRecorder" in window) || !canvas.captureStream) {
-          window.alert("Video export is not supported in this browser. Try a current version of Chrome, Edge, or Firefox.");
-          return;
-        }
-        if (!Number.isFinite(video.duration) || video.duration <= 0) {
-          window.alert("Wait for the video to finish loading before exporting.");
-          return;
-        }
-
-        const mimeType = [
-          "video/webm;codecs=vp9",
-          "video/webm;codecs=vp8",
-          "video/webm",
-        ].find((type) => MediaRecorder.isTypeSupported(type));
-
-        if (!mimeType) {
-          window.alert("This browser cannot encode a downloadable WebM video.");
-          return;
-        }
-
-        const wasPaused = video.paused;
-        const previousTime = video.currentTime;
-        const wasLooping = video.loop;
-        const chunks = [];
-        const stream = canvas.captureStream(30);
-        const recorder = new MediaRecorder(stream, { mimeType });
-        let finished = false;
-
-        const restorePlayback = () => {
-          video.loop = wasLooping;
-          video.currentTime = previousTime;
-          if (!wasPaused) video.play().catch((error) => console.error("Could not resume playback:", error));
-          else setPlayIcons(false);
-        };
-
-        downloadButton.disabled = true;
-        downloadButton.textContent = "Recording…";
-        video.pause();
-        video.loop = false;
-
-        recorder.addEventListener("dataavailable", (event) => {
-          if (event.data.size > 0) chunks.push(event.data);
-        });
-        recorder.addEventListener("error", (event) => {
-          console.error("Video export failed:", event.error);
-          if (recorder.state !== "inactive") recorder.stop();
-        });
-        recorder.addEventListener("stop", () => {
-          if (finished) return;
-          finished = true;
-          stream.getTracks().forEach((track) => track.stop());
-
-          if (chunks.length === 0) {
-            downloadButton.textContent = "Download video";
-            downloadButton.disabled = false;
-            restorePlayback();
-            window.alert("The video could not be exported. Please try again.");
-            return;
-          }
-
-          downloadButton.textContent = "Preparing download…";
-          const blob = new Blob(chunks, { type: mimeType });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          const filename = videoTitle.textContent
-            .trim()
-            .replace(/[^a-z0-9_-]+/gi, "-")
-            .replace(/^-|-$/g, "") || "chromascii";
-
-          link.href = url;
-          link.download = `${filename}-ascii.webm`;
-          link.click();
-          window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-          downloadButton.textContent = "Download video";
-          downloadButton.disabled = false;
-          restorePlayback();
-        });
-
-        try {
-          video.currentTime = 0;
-          await new Promise((resolve, reject) => {
-            if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-              resolve();
-              return;
-            }
-            video.addEventListener("loadeddata", resolve, { once: true });
-            video.addEventListener("error", reject, { once: true });
-          });
-
-          recorder.start(250);
-          downloadButton.textContent = "Exporting…";
-          video.addEventListener("ended", () => {
-            if (recorder.state !== "inactive") recorder.stop();
-          }, { once: true });
-          await video.play();
-        } catch (error) {
-          console.error("Could not start video export:", error);
-          if (recorder.state !== "inactive") recorder.stop();
-          else {
-            stream.getTracks().forEach((track) => track.stop());
-            downloadButton.textContent = "Download video";
-            downloadButton.disabled = false;
-            restorePlayback();
-          }
-          window.alert("Could not start video export. Make sure the video is loaded and try again.");
-        }
-      }
-
       ctx.fillText(
         char,
         offsetX + (x + 0.5) * cellWidth * dpr,
@@ -327,8 +217,6 @@ document.querySelector("#fullscreen-button").addEventListener("click", async () 
     await document.exitFullscreen();
   }
 });
-
-downloadButton.addEventListener("click", downloadRenderedVideo);
 
 video.addEventListener("loadedmetadata", () => {
   duration.textContent = formatTime(video.duration);
